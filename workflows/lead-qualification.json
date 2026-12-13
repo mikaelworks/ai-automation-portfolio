@@ -1,0 +1,99 @@
+{
+  "workflow_name": "Real Estate Lead Qualification",
+  "status": "portfolio_demo_blueprint",
+  "purpose": "Assess and prioritize incoming real estate enquiries; support agent follow-up.",
+  "input_fields": [
+    "lead_id",
+    "job_title_or_role",
+    "location",
+    "estimated_budget",
+    "property_type_or_interest",
+    "buying_timeline",
+    "stated_intent",
+    "prior_notes"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "name": "Capture lead",
+      "sources": [
+        "web form",
+        "CRM",
+        "spreadsheet"
+      ]
+    },
+    {
+      "step": 2,
+      "name": "Normalize and validate",
+      "checks": [
+        "required lead ID",
+        "budget numeric or flagged",
+        "location present or flagged",
+        "timeline and intent captured where available"
+      ]
+    },
+    {
+      "step": 3,
+      "name": "Evaluate rubric",
+      "criteria": [
+        {
+          "name": "Budget fit",
+          "max_points": 3
+        },
+        {
+          "name": "Property/location fit",
+          "max_points": 3
+        },
+        {
+          "name": "Buying intent",
+          "max_points": 3
+        },
+        {
+          "name": "Information completeness",
+          "max_points": 1
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "name": "Generate assessment",
+      "outputs": [
+        "score_out_of_10",
+        "priority",
+        "reasoning",
+        "uncertainty",
+        "information_gaps",
+        "recommended_action",
+        "pre_call_brief"
+      ]
+    },
+    {
+      "step": 5,
+      "name": "Route for follow-up",
+      "rules": [
+        "High priority: notify agent for prompt human review",
+        "Medium priority: schedule follow-up or gather missing details",
+        "Low or uncertain: nurture or request clarification"
+      ]
+    },
+    {
+      "step": 6,
+      "name": "Log and report",
+      "metrics": [
+        "lead volume",
+        "priority distribution",
+        "response time",
+        "follow-up completion",
+        "appointment conversion",
+        "routing errors"
+      ]
+    }
+  ],
+  "human_controls": [
+    "Agent can override AI recommendation and record reason",
+    "Do not invent missing facts; state uncertainty",
+    "Do not use sensitive personal attributes",
+    "Review scoring rubric periodically"
+  ],
+  "limitations": "This is a conceptual portfolio blueprint, not an exported n8n/Zapier workflow or production deployment. Synthetic data only."
+}
